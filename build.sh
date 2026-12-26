@@ -49,7 +49,7 @@ for arch in ${PLUGIN_ARCHES:-arm64 armv7}; do
     export "CC_$env_target=$tools/cc" "AR_$env_target=$tools/ar"
     export "CMAKE_TOOLCHAIN_FILE_$env_target=$tools/toolchain.cmake" "CMAKE_GENERATOR_$env_target=Ninja"
     export JARVIS_CMAKE_CC="$tools/cc" JARVIS_CMAKE_AR="$tools/ar"
-    cargo build --locked --release --target "$target" -p plugin
+    cargo build --release --target "$target" -p plugin
     python3 - "$arch" "target/$target/release/plugin" "$out/jarvis-plugin-$arch.zip" <<'EOF'
 import json, sys, zipfile
 arch, binary, path = sys.argv[1:]
