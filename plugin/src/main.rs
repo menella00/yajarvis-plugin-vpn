@@ -15,7 +15,7 @@ struct Plugin(jarvis_vpn::Vpn, tokio::sync::Mutex<Option<wireguard::Tunnel>>);
 
 impl Plugin {
     fn start(id: &str, peer: Peer, params: &Value) -> std::result::Result<Self, String> {
-        if id != "vpn" {
+        if id != "vpn-ip-sni" {
             return Err(format!("Этот исполняемый файл не содержит плагин {id}"));
         }
         let services: Callback = Arc::new(move |method, params| {
@@ -34,7 +34,7 @@ impl Plugin {
         let plugin = &self.0;
         #[allow(unreachable_patterns)]
         match method {
-            "vpn" => {
+            "" => {
                 let mut wg = self.1.lock().await;
                 if let Some(raw) = wireguard::profile(&params) {
                     if let Some(current) = wg.as_ref().filter(|w| w.matches(raw)) {
@@ -51,7 +51,7 @@ impl Plugin {
                     Ok(reply)
                 }
             }
-            "vpn.validate" if wireguard::profile(&params).is_some() => {
+            ".validate" if wireguard::profile(&params).is_some() => {
                 wireguard::validate(wireguard::profile(&params).unwrap())
             }
             "vpn.probe" if wireguard::profile(&params).is_some() => {
