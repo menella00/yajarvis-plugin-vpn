@@ -1,6 +1,6 @@
 {
-  "id": "vpn",
-  "name": "VPN",
+  "id": "vpn-ip-sni",
+  "name": "VPN (IP SNI)",
   "version": "0.4.0",
   "description": "Подключение через WireGuard, VLESS, SOCKS5, HTTP или HTTPS для выбранных сервисов.",
   "kind": "rust",
@@ -13,5 +13,5 @@
   ],
   "author": "YaJarvis",
   "min_core": "0.10.0",
-  "homepage": "https://github.com/newfpv/yajarvis-plugin-vpn"
+  "homepage": "https://github.com/menella00/yajarvis-plugin-vpn"
 }
